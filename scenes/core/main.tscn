@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://btejkvuxqol3t"]
+
+[ext_resource type="PackedScene" uid="uid://r50oc1pp37ru" path="res://scenes/player/player.tscn" id="1_fgbdc"]
+[ext_resource type="PackedScene" uid="uid://cwytkmhfhkpr7" path="res://item.tscn" id="2_i4cec"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_fgbdc"]
+
+[sub_resource type="Sky" id="Sky_fgbdc"]
+sky_material = SubResource("ProceduralSkyMaterial_fgbdc")
+
+[sub_resource type="Environment" id="Environment_7dm0k"]
+background_mode = 2
+sky = SubResource("Sky_fgbdc")
+ambient_light_source = 3
+ambient_light_color = Color(0.7341105, 0.62078065, 0.3564917, 1)
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_ig7tw"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_0xm2m"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_h2yge"]
+size = Vector3(40.083923, 0.0546875, 39.59149)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_1bvp3"]
+
+[node name="Main" type="Node3D" unique_id=1425408054]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=885689297]
+environment = SubResource("Environment_7dm0k")
+camera_attributes = SubResource("CameraAttributesPractical_ig7tw")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=196850475]
+transform = Transform3D(1, 0, 0, 0, -0.36562413, 0.9307626, 0, -0.9307626, -0.36562413, -2.936306, 10.482418, -20.893812)
+light_color = Color(0.8784314, 0.7019608, 0.58431375, 1)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1788806233]
+collision_mask = 0
+physics_material_override = SubResource("PhysicsMaterial_0xm2m")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1776250049]
+shape = SubResource("BoxShape3D_h2yge")
+debug_color = Color(0.5514378, 0.5290204, 0.53888845, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=14805865]
+transform = Transform3D(20, 0, 0, 0, 20.000002, 0, 0, 0, 20, -0.018974304, 0.048921585, 0.00046253204)
+mesh = SubResource("PlaneMesh_1bvp3")
+
+[node name="Player" parent="." unique_id=875688806 instance=ExtResource("1_fgbdc")]
+transform = Transform3D(-0.7579863, 0, 0.65227044, 0, 1, 0, -0.65227044, 0, -0.7579863, 2.9665823, 1.4364338, -6.3658066)
+
+[node name="Item" parent="." unique_id=447086288 instance=ExtResource("2_i4cec")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.87839794, 0)

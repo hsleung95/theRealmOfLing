@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://cwytkmhfhkpr7"]
+
+[ext_resource type="Script" uid="uid://clfrbdmiwiyc0" path="res://scripts/item.gd" id="1_tnite"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vpy52"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_tnite"]
+
+[node name="Item" type="StaticBody3D" unique_id=189480901 groups=["interactable"]]
+collision_layer = 2
+script = ExtResource("1_tnite")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1488670622]
+shape = SubResource("BoxShape3D_vpy52")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=204245764]
+layers = 3
+mesh = SubResource("BoxMesh_tnite")

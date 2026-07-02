@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://r50oc1pp37ru"]
+
+[ext_resource type="Script" uid="uid://bmmibq82so6m3" path="res://scripts/player/player.gd" id="1_8afob"]
+[ext_resource type="Script" uid="uid://bqoluapishnow" path="res://scenes/player/spring_arm_3d.gd" id="2_dovo2"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_sh265"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_4flbx"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_dovo2"]
+
+[node name="Player" type="CharacterBody3D" unique_id=875688806]
+collision_mask = 3
+script = ExtResource("1_8afob")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1736675554]
+shape = SubResource("CapsuleShape3D_sh265")
+
+[node name="Visuals" type="Node3D" parent="." unique_id=74854425]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Visuals" unique_id=586996026]
+mesh = SubResource("CapsuleMesh_4flbx")
+
+[node name="SpringArm3D" type="SpringArm3D" parent="." unique_id=1295305338]
+transform = Transform3D(1, 0, 0, 0, 0.9426415, -0.33380687, 0, 0.33380687, 0.9426415, 0, 1.5, 0)
+shape = SubResource("CapsuleShape3D_dovo2")
+spring_length = 5.0
+script = ExtResource("2_dovo2")
+
+[node name="Camera3D" type="Camera3D" parent="SpringArm3D" unique_id=544831530]
+keep_aspect = 0
+
+[node name="RayCast3D" type="RayCast3D" parent="SpringArm3D/Camera3D" unique_id=309997303]
+transform = Transform3D(1, 0, 0, 0, 0.7332554, 0.6799536, 0, -0.6799536, 0.7332554, 0, 0, 0)
+target_position = Vector3(0, 0, -5)
+collision_mask = 2
+collide_with_areas = true
