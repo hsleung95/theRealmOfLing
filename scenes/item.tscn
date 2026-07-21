@@ -3,8 +3,10 @@
 [ext_resource type="Script" uid="uid://clfrbdmiwiyc0" path="res://scripts/item.gd" id="1_tnite"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_vpy52"]
+size = Vector3(1, 2.4633179, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_tnite"]
+size = Vector3(1, 2.5, 1)
 
 [node name="Item" type="StaticBody3D" unique_id=189480901 groups=["interactable"]]
 collision_layer = 2

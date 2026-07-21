@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://bift6x2q2jn6y"]
+
+[ext_resource type="Script" uid="uid://bsqwdwjbr50ro" path="res://scripts/board.gd" id="1_bw3vb"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_id3w2"]
+size = Vector3(1, 1.0049973, 0.49224854)
+
+[sub_resource type="BoxMesh" id="BoxMesh_bw3vb"]
+size = Vector3(1, 1, 0.5)
+
+[node name="Board" type="StaticBody3D" unique_id=1601992850]
+collision_layer = 2
+script = ExtResource("1_bw3vb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=739923449]
+shape = SubResource("BoxShape3D_id3w2")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=925224846]
+layers = 3
+mesh = SubResource("BoxMesh_bw3vb")

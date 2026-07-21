@@ -30,8 +30,15 @@ script = ExtResource("2_dovo2")
 [node name="Camera3D" type="Camera3D" parent="SpringArm3D" unique_id=544831530]
 keep_aspect = 0
 
-[node name="RayCast3D" type="RayCast3D" parent="SpringArm3D/Camera3D" unique_id=309997303]
-transform = Transform3D(1, 0, 0, 0, 0.7332554, 0.6799536, 0, -0.6799536, 0.7332554, 0, 0, 0)
+[node name="InteractionPivot" type="Node3D" parent="." unique_id=1356424380]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.10860574, 0)
+
+[node name="RayCast3D" type="RayCast3D" parent="InteractionPivot" unique_id=309997303]
+transform = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, 0, 0, 0)
+exclude_parent = false
 target_position = Vector3(0, 0, -5)
 collision_mask = 2
+hit_from_inside = true
 collide_with_areas = true
+debug_shape_custom_color = Color(0.05490196, 0, 1, 1)
+debug_shape_thickness = 5
