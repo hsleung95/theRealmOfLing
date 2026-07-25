@@ -9,7 +9,7 @@ extends CharacterBody3D
 @onready var visuals: Node3D = $Visuals
 @onready var interact_ray: RayCast3D = $InteractionPivot/RayCast3D
 
-var item_count = 0
+var resources := {}
 
 func _physics_process(delta: float) -> void:
 	handle_movement(delta)
@@ -72,11 +72,12 @@ func try_interact() -> void:
 	var node: Node = collider
 	while node != null:
 		if node.is_in_group("interactable") and node.has_method("interact"):
-			node.interact()
+			node.interact(self)
 			return
 		node = node.get_parent()
 
 	print("hit object is not interactable")
 
-func get_resource(resource_type: String, quantity: float) -> void:
-	pass
+func get_resource(resource_type: String, quantity: int) -> void:
+	resources[resource_type] = resources.get(resource_type, 0) + quantity
+	print(resources)

@@ -1,15 +1,16 @@
 [gd_scene format=3 uid="uid://b76esrjtmawf1"]
 
-[ext_resource type="Script" uid="uid://cq6q0elbmd1wg" path="res://scripts/resource.gd" id="1_ca17w"]
+[ext_resource type="Script" uid="uid://cq6q0elbmd1wg" path="res://scripts/resources/base_resource.gd" id="1_h8okd"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_blwkd"]
-radius = 0.1
+height = 3.0
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_ca17w"]
-radius = 0.1
+height = 3.0
 
 [node name="Resource" type="StaticBody3D" unique_id=1614663933]
-script = ExtResource("1_ca17w")
+collision_layer = 2
+script = ExtResource("1_h8okd")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1203690550]
 transform = Transform3D(-4.3711385e-08, 0.99999994, 0, -0.99999994, -4.3711385e-08, 0, 0, 0, 1, 0, 0, 0)

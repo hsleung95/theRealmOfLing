@@ -1,4 +1,4 @@
 extends Item
 
-func interact() -> void:
+func interact(player) -> void:
 	print("board interacted")

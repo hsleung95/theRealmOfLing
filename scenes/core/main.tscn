@@ -3,6 +3,8 @@
 [ext_resource type="PackedScene" uid="uid://r50oc1pp37ru" path="res://scenes/player/player.tscn" id="1_fgbdc"]
 [ext_resource type="PackedScene" uid="uid://cwytkmhfhkpr7" path="res://scenes/item.tscn" id="2_i4cec"]
 [ext_resource type="PackedScene" uid="uid://bift6x2q2jn6y" path="res://scenes/board.tscn" id="3_2dmjg"]
+[ext_resource type="PackedScene" uid="uid://binm7tbch3w" path="res://scenes/resources/wood.tscn" id="4_b6u03"]
+[ext_resource type="PackedScene" uid="uid://b165oyu4xhatw" path="res://scenes/resources/stone.tscn" id="4_ebys2"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_fgbdc"]
 
@@ -47,10 +49,16 @@ transform = Transform3D(20, 0, 0, 0, 20.000002, 0, 0, 0, 20, -0.018974304, 0.048
 mesh = SubResource("PlaneMesh_1bvp3")
 
 [node name="Player" parent="." unique_id=875688806 instance=ExtResource("1_fgbdc")]
-transform = Transform3D(-0.7579863, 0, 0.65227044, 0, 1, 0, -0.65227044, 0, -0.7579863, 2.9665823, 1.4364338, -6.3658066)
+transform = Transform3D(-0.9955964, 0, -0.09374341, 0, 1, 0, 0.09374341, 0, -0.9955964, -0.015290976, 1.4364338, -6.3658066)
 
 [node name="Item" parent="." unique_id=447086288 instance=ExtResource("2_i4cec")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.87839794, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.87839794, 9.533053)
 
 [node name="Board" parent="." unique_id=1601992850 instance=ExtResource("3_2dmjg")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9356756, 0.8181375, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9356756, 0.8181375, 9.533053)
+
+[node name="Stone" parent="." unique_id=988828734 instance=ExtResource("4_ebys2")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 11.190886, 1.150136, 9.031252)
+
+[node name="Wood" parent="." unique_id=189196946 instance=ExtResource("4_b6u03")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 6.289004, 1.150136, 9.031252)

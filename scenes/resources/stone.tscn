@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://b165oyu4xhatw"]
+
+[ext_resource type="Script" uid="uid://dpotxtarnwjm3" path="res://scripts/resources/stone.gd" id="1_6jyu8"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_nfnk3"]
+radius = 1.0
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_fmfmh"]
+radius = 1.0
+
+[node name="Stone" type="StaticBody3D" unique_id=988828734]
+collision_layer = 2
+script = ExtResource("1_6jyu8")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1729256192]
+shape = SubResource("CapsuleShape3D_nfnk3")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1342023168]
+mesh = SubResource("CapsuleMesh_fmfmh")
