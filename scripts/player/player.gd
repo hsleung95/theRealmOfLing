@@ -13,6 +13,7 @@ var resources := {}
 
 func _physics_process(delta: float) -> void:
 	handle_movement(delta)
+	update_interaction_pivot()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("interact"):
@@ -48,10 +49,12 @@ func handle_movement(delta: float) -> void:
 		velocity.y -= gravity * delta
 	else:
 		velocity.y = 0.0
-
+	
 	move_and_slide()
-	$InteractionPivot.rotation.y = $SpringArm3D.rotation.y
 
+func update_interaction_pivot() -> void:
+	var cam_basis = $SpringArm3D/Camera3D.global_basis
+	$InteractionPivot.global_basis = cam_basis
 
 func try_interact() -> void:
 	print("try interacting...")

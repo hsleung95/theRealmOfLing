@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://dv5qs1yolvq0t"]
+
+[ext_resource type="Script" uid="uid://pkvjmm0shp5e" path="res://scripts/lings/base_ling.gd" id="1_1idlu"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_dlqgp"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_2ewnf"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_1idlu"]
+
+[node name="BaseLing" type="CharacterBody3D" unique_id=1639409848]
+collision_layer = 2
+script = ExtResource("1_1idlu")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=329188595]
+shape = SubResource("CapsuleShape3D_dlqgp")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1573641102]
+mesh = SubResource("CapsuleMesh_2ewnf")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=331744719]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0042159557, 1.0902861, 0)
+mesh = SubResource("SphereMesh_1idlu")
+
+[node name="WanderTimer" type="Timer" parent="." unique_id=716243732]
+wait_time = 5.0
